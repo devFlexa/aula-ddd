@@ -1,0 +1,16 @@
+name: Verificar exemplos de arquitetura
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  exemplos:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        projeto: [MiniLojaSolid, MiniLojaDDD]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project ${{ matrix.projeto }} -- --test

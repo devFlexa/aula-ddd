@@ -1,0 +1,7 @@
+# Saídas locais. Arquivos já rastreados continuam no histórico.
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+TestResults/
